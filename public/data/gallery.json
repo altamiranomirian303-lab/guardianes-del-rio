@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "name": "ATELIER // Archivo Editorial & Galería Contemporánea",
+  "description": "Curaduría visual de arquitectura brutalista, diseño minimalista, botánica y artes escultóricas.",
+  "updatedAt": "2026-11-19T20:00:00Z",
+  "items": [
+    {
+      "id": "item-01",
+      "title": "Geometría en Concreto y Luz Cenital",
+      "category": "Arquitectura",
+      "author": "Elena Rostova",
+      "year": 2025,
+      "description": "Estudio de las transiciones de sombra sobre superficies monolíticas de concreto en el pabellón de artes nórdico.",
+      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+      "tags": ["Brutalismo", "Luz Natural", "Minimalismo", "Monocromo"],
+      "dimensions": "4800 x 3200 px",
+      "medium": "Fotografía Analógica de Gran Formato"
+    },
+    {
+      "id": "item-02",
+      "title": "Taxonomía de Formas Silvestres",
+      "category": "Botánica",
+      "author": "Marcus Lindqvist",
+      "year": 2026,
+      "description": "Catálogo visual de flora endémica del archipiélago báltico bajo luz difusa de invierno.",
+      "image": "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1200&q=85",
+      "tags": ["Botánica", "Orgánico", "Clorofila", "Editorial"],
+      "dimensions": "4000 x 2667 px",
+      "medium": "Macro Digital 100mm"
+    },
+    {
+      "id": "item-03",
+      "title": "Composición Cerámica N.° 04",
+      "category": "Escultura",
+      "author": "Aoi Takahashi",
+      "year": 2024,
+      "description": "Gres refractario esmaltado con cenizas volcánicas. Exploración del vacío y el equilibrio asimétrico.",
+      "image": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1200&q=85",
+      "tags": ["Cerámica", "Wabi-Sabi", "Textura", "Gres"],
+      "dimensions": "3600 x 4500 px",
+      "medium": "Gres y Esmalte Natural"
+    },
+    {
+      "id": "item-04",
+      "title": "Pabellón de Cristal y Niebla Matinal",
+      "category": "Arquitectura",
+      "author": "David K. Vance",
+      "year": 2025,
+      "description": "Intervención arquitectónica en el límite entre el bosque caducifolio y el lago alpino.",
+      "image": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85",
+      "tags": ["Vidrio", "Atmósfera", "Paisaje", "Estructura"],
+      "dimensions": "5120 x 2880 px",
+      "medium": "Captura Digital Hasselblad"
+    },
+    {
+      "id": "item-05",
+      "title": "Tipografía y Espacio Negativo",
+      "category": "Diseño Gráfico",
+      "author": "Sophie Bernard",
+      "year": 2026,
+      "description": "Serie de carteles editoriales que investigan la tensión entre glifos de palo seco y márgenes extremos.",
+      "image": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85",
+      "tags": ["Tipografía", "Suizo", "Grid", "Póster"],
+      "dimensions": "3500 x 5000 px",
+      "medium": "Serigrafía a 2 Tintas"
+    },
+    {
+      "id": "item-06",
+      "title": "Retrato de Sombra y Perfil",
+      "category": "Retrato",
+      "author": "Mateo Delgado",
+      "year": 2025,
+      "description": "Iluminación claroscuro inspirada en el tenebrismo clásico aplicada al retrato contemporáneo de estudio.",
+      "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
+      "tags": ["Claroscuro", "Estudio", "Boceto", "Expresión"],
+      "dimensions": "4200 x 5600 px",
+      "medium": "Plata sobre Gelatina"
+    },
+    {
+      "id": "item-07",
+      "title": "Ondulaciones de Duna en Silencio",
+      "category": "Paisaje",
+      "author": "Nadia Al-Mansoor",
+      "year": 2024,
+      "description": "Crestas de arena al atardecer en el desierto oriental, revelando patrones fractales cinéticos.",
+      "image": "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=85",
+      "tags": ["Desierto", "Minimalismo", "Geometría", "Tierra"],
+      "dimensions": "6000 x 4000 px",
+      "medium": "Fotografía Aérea de Precisión"
+    },
+    {
+      "id": "item-08",
+      "title": "Texturas de Marmol y Óxido de Cobre",
+      "category": "Escultura",
+      "author": "Henrik Söderberg",
+      "year": 2026,
+      "description": "Yuxtaposición de mármol Carrara blanco pulido con placas de bronce patinado por la sal marina.",
+      "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=85",
+      "tags": ["Materia", "Pátina", "Escultura", "Detalle"],
+      "dimensions": "4000 x 4000 px",
+      "medium": "Talla Directa y Fundición"
+    }
+  ]
+}
+
