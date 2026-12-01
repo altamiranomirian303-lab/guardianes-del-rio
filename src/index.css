@@ -5640,3 +5640,507 @@ textarea {
   font-weight: 800;
   color: #15803D;
 }
+
+
+/* ==========================================================================
+   ADAPTACIÓN 100% RESPONSIVE (TABLET 768px–1024px Y CELULAR <= 767px)
+   Mantiene Laptop/Desktop (>= 1025px) EXACTAMENTE igual sin rediseñar nada.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   TABLET (768px - 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .nav-menu-links {
+    display: none;
+  }
+
+  .hero-content-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .hero-main-title {
+    font-size: 3rem;
+    line-height: 1.12;
+  }
+
+  .hero-updates-glass-card {
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
+  .hero-metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  /* Expedientes: Gota a la derecha del texto y menú en grid de 4 */
+  .glass-card-inner {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .expedientes-nav-pills-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .nav-pill-v2 {
+    justify-content: center;
+  }
+
+  /* Mapa: Texto arriba, mapa abajo w-full h-[400px] */
+  .territorio-main-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .territorio-map-box {
+    width: 100%;
+    height: 400px;
+    aspect-ratio: auto;
+  }
+
+  /* El Problema Químico vs La Defensa: 2 tarjetas lado a lado */
+  .evidencia-two-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  /* Referentes y Proyectos/Cursos: 2 tarjetas por fila */
+  .referentes-five-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .projects-grid,
+  .courses-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* Formularios: Inputs en 2 columnas y botón enviar w-full */
+  .contact-newsletter-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .contact-box-card form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .contact-box-card form .form-field-group:nth-child(3),
+  .contact-box-card form .btn-submit-main {
+    grid-column: 1 / -1;
+  }
+
+  .btn-submit-main,
+  .btn-subscribe-cyan,
+  .btn-donacion-submit {
+    width: 100%;
+  }
+
+  /* Footer en 2 columnas */
+  .footer-columns-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CELULAR (<= 767px) — Todo en 1 columna con flex-col
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .navbar-inner {
+    height: auto;
+    padding: 12px 0;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .nav-menu-links {
+    display: none;
+  }
+
+  .brand-title-main {
+    font-size: 0.78rem;
+  }
+
+  .brand-subtitle-meta {
+    font-size: 0.62rem;
+  }
+
+  /* Hero */
+  .hero-content-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 32px 0;
+  }
+
+  .hero-main-title {
+    font-size: 1.875rem;
+    line-height: 1.15;
+  }
+
+  .hero-updates-glass-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .btn-primary-hero-glow {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Números 79%, 12x, 400,000 en 3 columnas pequeñas */
+  .hero-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .hero-metric-val {
+    font-size: 1.3rem;
+  }
+
+  .hero-metric-label {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+
+  /* Expedientes: Gota abajo del texto y menú en grid de 2 */
+  .expedientes-glass-card {
+    padding: 26px 20px;
+    margin-top: 24px;
+  }
+
+  .glass-card-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .glass-card-drop-wrap {
+    margin: 0 auto;
+    width: 170px;
+    height: 150px;
+  }
+
+  .expedientes-nav-pills-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding-bottom: 32px;
+  }
+
+  .nav-pill-v2 {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 0.8rem;
+  }
+
+  .nav-pill-v2.nav-pill-active {
+    background: #16A34A;
+    color: #FFFFFF;
+    border-color: #22C55E;
+  }
+
+  /* Mapa: Texto arriba, mapa abajo w-full h-[300px], botón w-full */
+  .territorio-main-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .btn-ver-mapa-interactivo {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .territorio-map-box {
+    width: 100%;
+    height: 300px;
+    aspect-ratio: auto;
+  }
+
+  /* El Problema Químico vs La Defensa: 2 tarjetas una debajo de otra */
+  .evidencia-two-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .evidencia-card {
+    padding: 24px 20px;
+  }
+
+  .evidencia-card-top-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .evidencia-thumb-box {
+    width: 100%;
+    height: 140px;
+    margin-left: 0;
+  }
+
+  /* Referentes y Proyectos/Cursos: 1 tarjeta por fila */
+  .referentes-five-cards-grid,
+  .projects-grid,
+  .courses-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  /* Formularios Reporta Dragas y Únete a la Defensa: 1 columna, botones w-full */
+  .contact-newsletter-grid,
+  .donacion-comunitaria-window {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact-box-card,
+  .newsletter-box-card,
+  .donacion-comunitaria-window {
+    padding: 24px 18px;
+  }
+
+  .contact-box-card form,
+  .newsletter-box-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .newsletter-box-card .form-field-input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .btn-submit-main,
+  .btn-subscribe-cyan,
+  .btn-donacion-submit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Footer en columna centrada */
+  .footer-columns-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    gap: 24px;
+  }
+
+  .footer-columns-grid > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  /* Imágenes responsivas */
+  .evidencia-thumb-img,
+  .course-img-box img,
+  .boletin-item-img {
+    width: 100%;
+    object-fit: cover;
+  }
+}
+
+
+/* ==========================================================================
+   HEADER DESPLEGABLE EN CELULAR / TABLET Y AJUSTE GLOBAL MÓVIL
+   ========================================================================== */
+.mobile-menu-toggle-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: rgba(11, 45, 30, 0.85);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.mobile-menu-toggle-btn:hover,
+.mobile-menu-toggle-btn.is-open {
+  background: #16A34A;
+  border-color: #4ADE80;
+}
+
+.mobile-nav-dropdown {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .mobile-menu-toggle-btn {
+    display: inline-flex;
+  }
+
+  .mobile-nav-dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: linear-gradient(180deg, #072216 0%, #05160E 100%);
+    border-top: 1px solid rgba(74, 222, 128, 0.28);
+    border-bottom: 1.5px solid rgba(74, 222, 128, 0.4);
+    padding: 14px 4px 18px;
+    animation: fadeInModal 0.2s ease-out;
+  }
+
+  .mobile-nav-links-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 10px;
+    color: #F1F5F9;
+    font-weight: 700;
+    font-size: 0.94rem;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.18s ease;
+  }
+
+  .mobile-nav-link:hover {
+    background: rgba(34, 197, 94, 0.22);
+    border-color: #4ADE80;
+    color: #FFFFFF;
+  }
+
+  .mobile-nav-auth-box {
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mobile-visitor-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #86EFAC;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  .mobile-visitor-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .mobile-auth-btn {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .mobile-auth-btn.primary {
+    background: #16A34A;
+    color: #FFFFFF;
+    border-color: #4ADE80;
+  }
+
+  .mobile-auth-btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+}
+
+@media (max-width: 767px) {
+  html,
+  body,
+  .landing-view-wrapper {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .navbar-inner {
+    height: 70px;
+    padding: 0;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .nav-brand-concientizacion {
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-text-block {
+    min-width: 0;
+  }
+
+  .brand-title-main {
+    font-size: 0.74rem;
+    line-height: 1.2;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-subtitle-meta {
+    display: none;
+  }
+
+  .nav-desktop-auth {
+    display: none;
+  }
+
+  .section-wrapper {
+    padding-top: 52px;
+    padding-bottom: 52px;
+  }
+
+  .territorio-heading,
+  .evidencia-title-main,
+  .referentes-title-main,
+  .section-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .expediente-modal-window,
+  .map-modal-container,
+  .referente-modal-container,
+  .denuncia-modal-container,
+  .boletines-modal-container {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+}
