@@ -89,33 +89,32 @@ export function GuardianAssistant({ lang, onChangeLang, t }) {
  return
  }
 
- // Si es lengua originaria y tiene grabación auténtica de hablante nativo
- const meta = getLanguageMeta(targetLang)
- if (isIndigenousLanguage(targetLang)) {
- if (meta.nativeAudioUrl) {
- const audio = new Audio(meta.nativeAudioUrl)
- audioRef.current = audio
- setIsSpeaking(true)
- audio.onended = () =>setIsSpeaking(false)
- audio.onerror = () =>setIsSpeaking(false)
- audio.play().catch(() =>setIsSpeaking(false))
- } else {
- // No inventar pronunciación sintética en lenguas originarias sin TTS compatible
- setIsSpeaking(true)
- const duration = Math.min(7000, Math.max(2500, text.length * 45))
- fallbackTimerRef.current = setTimeout(() =>setIsSpeaking(false), duration)
- }
- return
- }
+    // Si es lengua originaria de Loreto: reproducir grabación nativa si existe; si no, hablar en voz puente respetuosa
+    const meta = getLanguageMeta(targetLang)
+    let spokenText = text
+    let ttsCode = meta.ttsLang || 'es-PE'
 
- // TTS para idiomas internacionales
- if (typeof window !=='undefined'&&'speechSynthesis'in window) {
- try {
- const utter = new SpeechSynthesisUtterance(text)
- const ttsCode = meta.ttsLang ||'es-PE'
- utter.lang = ttsCode
- utter.rate = 0.98
- utter.pitch = appearance ==='femenino'? 1.12 : appearance ==='masculino'? 0.92 : 1.0
+    if (isIndigenousLanguage(targetLang)) {
+      if (meta.nativeAudioUrl) {
+        const audio = new Audio(meta.nativeAudioUrl)
+        audioRef.current = audio
+        setIsSpeaking(true)
+        audio.onended = () => setIsSpeaking(false)
+        audio.onerror = () => setIsSpeaking(false)
+        audio.play().catch(() => setIsSpeaking(false))
+        return
+      }
+      ttsCode = 'es-PE'
+      spokenText = `En lengua originaria de Loreto, ${meta.name}, actualmente en validación por hablantes nativos: ${text}`
+    }
+
+    // TTS para todos los idiomas elegidos
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        const utter = new SpeechSynthesisUtterance(spokenText)
+        utter.lang = ttsCode
+        utter.rate = 0.98
+        utter.pitch = appearance === 'femenino' ? 1.12 : appearance === 'masculino' ? 0.92 : 1.0
 
  const voices = window.speechSynthesis.getVoices()
  const shortCode = ttsCode.split('-')[0]

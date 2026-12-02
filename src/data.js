@@ -13,8 +13,8 @@ export const SEED_ARTICLES = [
     authorRole: 'Directora de Investigaciones Ambientales',
     readTime: 8,
     status: 'Publicado',
-    image: 'https://images.unsplash.com/photo-1569511166187-97b9b3e8e5e3?auto=format&fit=crop&w=1400&q=85',
-    imageCaption: 'Evidencia fotográfica: Meandro del río Nanay donde se registraron niveles críticos de mercurio (IIAP, 2026).',
+    image: '/hero-fondo-nanay.jpg',
+    imageCaption: 'Evidencia fotográfica: Paisaje del río Nanay en Loreto donde se registraron niveles críticos de mercurio (IIAP, 2026).',
     coordinates: 'Lat: -3.4812 | Lon: -73.3541 (Cabecera Cuenca Alta)',
     affectedZone: 'Cuenca Alta del Río Nanay y afluente Pintuyacu',
     threatLevel: 'Crítico (12x sobre norma OMS)',
@@ -49,8 +49,8 @@ export const SEED_ARTICLES = [
     authorRole: 'Biólogo y Fotoperiodista Ambiental',
     readTime: 6,
     status: 'Publicado',
-    image: 'https://images.unsplash.com/photo-1560831815-aa8db6f9dd47?auto=format&fit=crop&w=1400&q=85',
-    imageCaption: 'Península fluvial en el Nanay donde las aguas negras pierden transparencia por el vertido de lodos de dragas.',
+    image: '/fondo-investigaciones-clean.jpg',
+    imageCaption: 'Paisaje fluvial de Loreto en la cuenca del Nanay-Pintuyacu.',
     coordinates: 'Lat: -3.6120 | Lon: -73.4910 (Refugio Biológico Pintuyacu)',
     affectedZone: 'Sistema lacustre de Pintuyacu-Nanay',
     threatLevel: 'Severo (Pérdida de desovaderos)',
@@ -79,8 +79,8 @@ export const SEED_ARTICLES = [
     authorRole: 'Corresponsal Comunitaria Indígena',
     readTime: 5,
     status: 'Publicado',
-    image: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=85',
-    imageCaption: 'Apus y lideresas Kukama reunidos en la comunidad de Santa María del Nanay durante el Congreso en Defensa del Río.',
+    image: '/fondo-animales-selva.jpg',
+    imageCaption: 'Selva amazónica y biodiversidad de Loreto protegida por las comunidades de Santa María del Nanay.',
     coordinates: 'Lat: -3.8900 | Lon: -73.6540 (Santa María del Nanay)',
     affectedZone: '34 comunidades ribereñas Kukama Kukamiria',
     threatLevel: 'Grave (Amenazas a defensores)',
@@ -107,8 +107,8 @@ export const SEED_ARTICLES = [
     authorRole: 'Mesa de Monitoreo Policial y Jurídico',
     readTime: 4,
     status: 'Publicado',
-    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1400&q=85',
-    imageCaption: 'Interdicción fluvial: Incineración de una draga artesanal camuflada en un brazo ciego del río Nanay.',
+    image: '/curso-mineria-ilegal.jpg',
+    imageCaption: 'Interdicción fluvial en Loreto: dragas artesanales en un brazo del río Nanay.',
     coordinates: 'Lat: -3.3200 | Lon: -73.2100 (Sector Alvarenga)',
     affectedZone: 'Tramo Alvarenga - Pucaurco',
     threatLevel: 'En Interdicción',
@@ -134,8 +134,8 @@ export const SEED_ARTICLES = [
     authorRole: 'Unidad de Datos e Inteligencia Financiera',
     readTime: 10,
     status: 'Publicado',
-    image: 'https://images.unsplash.com/photo-1610116306796-6fea9f4fae38?auto=format&fit=crop&w=1400&q=85',
-    imageCaption: 'Trazabilidad: De los lechos contaminados del Nanay a las exportadoras de metales preciosos.',
+    image: '/fondo-evidencia-dividido.jpg',
+    imageCaption: 'Paisaje de la cuenca del Nanay en Loreto: contraste entre impacto minero y bosque vivo.',
     coordinates: 'Lat: -3.7437 | Lon: -73.2516 (Puerto Fluvial de Iquitos)',
     affectedZone: 'Corredor fluvial Nanay - Amazonas - Lima',
     threatLevel: 'Financiero / Crimen Organizado',
@@ -159,8 +159,8 @@ export const SEED_ARTICLES = [
     authorRole: 'Directora de Investigaciones Ambientales',
     readTime: 7,
     status: 'Publicado',
-    image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=85',
-    imageCaption: 'Guardabosques comunitarios del Nanay realizando tomas de turbidez y oxígeno disuelto.',
+    image: '/fondo-personas-ayudando-nanay.jpg',
+    imageCaption: 'Guardabosques y voluntarios comunitarios de Loreto protegiendo el río Nanay.',
     coordinates: 'Lat: -3.5200 | Lon: -73.4100 (Estación Monitoreo Comunitario N.° 2)',
     affectedZone: 'Sector Diamante Azul y Pampa Hermosa',
     threatLevel: 'Zona de Recuperación Activa',
@@ -349,12 +349,19 @@ export function getArticles() {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
       const parsed = JSON.parse(stored);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const seedById = Object.fromEntries(SEED_ARTICLES.map((a) => [String(a.id), a]));
+        return parsed.map((art) => {
+          if (art.image && art.image.includes('unsplash.com') && seedById[String(art.id)]) {
+            return { ...art, image: seedById[String(art.id)].image, imageCaption: seedById[String(art.id)].imageCaption };
+          }
+          return art;
+        });
+      }
     }
   } catch (e) {
     console.warn('Error leyendo localStorage:', e);
   }
-  // Inicializar con los datos semilla
   localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_ARTICLES));
   return SEED_ARTICLES;
 }

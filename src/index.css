@@ -5938,7 +5938,7 @@ textarea {
     gap: 24px;
   }
 
-  .footer-columns-grid > div {
+  .footer-columns-grid>div {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -6076,6 +6076,7 @@ textarea {
 }
 
 @media (max-width: 767px) {
+
   html,
   body,
   .landing-view-wrapper {
