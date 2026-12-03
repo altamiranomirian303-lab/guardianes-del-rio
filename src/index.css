@@ -3581,9 +3581,17 @@ textarea {
 /* Grilla principal de Nuestro Territorio */
 .territorio-main-grid {
   display: grid;
-  grid-template-columns: 1.05fr 1.25fr;
-  gap: 48px;
+  grid-template-columns: 0.92fr 1.48fr;
+  gap: 44px;
   align-items: center;
+}
+
+.section-mapa-ref {
+  padding: 112px 0;
+}
+
+.section-mapa-ref .container {
+  max-width: 1400px;
 }
 
 .territorio-left-col {
@@ -3691,12 +3699,13 @@ textarea {
 /* Tarjeta Satelital con Borde Neón Cian */
 .territorio-map-box {
   position: relative;
-  border-radius: 22px;
+  border-radius: 24px;
   overflow: hidden;
   border: 2.5px solid #22D3EE;
-  box-shadow: 0 0 35px rgba(34, 211, 238, 0.5), inset 0 0 15px rgba(34, 211, 238, 0.2);
+  box-shadow: 0 0 38px rgba(34, 211, 238, 0.55), inset 0 0 15px rgba(34, 211, 238, 0.2);
   background: #020D07;
   aspect-ratio: 16 / 10;
+  min-height: 500px;
 }
 
 .territorio-map-img {
@@ -6188,5 +6197,70 @@ textarea {
 
   .referente-img-box {
     height: 110px;
+  }
+}
+
+
+/* ==========================================================================
+   AMPLIACIÓN DE LA SECCIÓN NUESTRO TERRITORIO Y MAPA DE PUNTOS CRÍTICOS
+   ========================================================================== */
+.section-mapa-ref {
+  padding: 108px 0;
+}
+
+.section-mapa-ref .container {
+  max-width: 1380px;
+}
+
+.territorio-main-grid {
+  grid-template-columns: 0.9fr 1.45fr;
+  gap: 52px;
+}
+
+.territorio-map-box {
+  min-height: 460px;
+}
+
+
+/* ==========================================================================
+   AMPLIACIÓN DE SECCIÓN Y TAMAÑO DEL MAPA DE PUNTOS CRÍTICOS
+   ========================================================================== */
+.section-mapa-ref {
+  padding: 112px 0;
+}
+
+.section-mapa-ref .container {
+  max-width: 1360px;
+}
+
+.territorio-main-grid {
+  grid-template-columns: 0.85fr 1.45fr;
+  gap: 48px;
+}
+
+.territorio-map-box {
+  width: 100%;
+  min-height: 520px;
+  height: 540px;
+  aspect-ratio: auto;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .territorio-main-grid {
+    grid-template-columns: 1fr;
+  }
+  .territorio-map-box {
+    min-height: 440px;
+    height: 460px;
+  }
+}
+
+@media (max-width: 767px) {
+  .territorio-main-grid {
+    grid-template-columns: 1fr;
+  }
+  .territorio-map-box {
+    min-height: 320px;
+    height: 340px;
   }
 }
