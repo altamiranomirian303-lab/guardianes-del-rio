@@ -1,43 +1,60 @@
 import React from 'react'
 
+const LANG_TO_FILE_KEY = {
+  es: { folder: 'international', key: 'spanish' },
+  en: { folder: 'international', key: 'english' },
+  pt: { folder: 'international', key: 'portuguese' },
+  fr: { folder: 'international', key: 'french' },
+  de: { folder: 'international', key: 'german' },
+  it: { folder: 'international', key: 'italian' },
+  kuk: { folder: 'amazonian', key: 'kukama' },
+  quw: { folder: 'amazonian', key: 'kichwa' },
+  boa: { folder: 'amazonian', key: 'bora' },
+  yad: { folder: 'amazonian', key: 'yagua' },
+  ura: { folder: 'amazonian', key: 'urarina' },
+  myq: { folder: 'amazonian', key: 'matses' },
+  acu: { folder: 'amazonian', key: 'achuar' },
+  cbt: { folder: 'amazonian', key: 'shawi' },
+  agr: { folder: 'amazonian', key: 'awajun' },
+}
+
+const APPEARANCE_TO_SUFFIX = {
+  femenino: 'female',
+  masculino: 'male',
+  neutro: 'neutral',
+}
+
+export function getAvatarImagePath(lang = 'es', appearance = 'neutro') {
+  const entry = LANG_TO_FILE_KEY[lang] || LANG_TO_FILE_KEY.es
+  const suffix = APPEARANCE_TO_SUFFIX[appearance] || 'neutral'
+  return `/assets/avatars/${entry.folder}/${entry.key}-${suffix}.jpg`
+}
+
 /**
- * Avatar humano realista del Guardián del Nanay (Femenino, Masculino, Unisex/Neutro).
- * Mantiene animaciones suaves GPU-aceleradas (respiración natural, saludo y pulso de voz)
- * sin afectar el rendimiento.
+ * Avatar fotorrealista del Guardián del Río Nanay.
+ * Cambia dinámicamente según el idioma/lengua originaria y el género elegido.
  */
 export function GuardianAvatar({
-  appearance = 'femenino',
+  lang = 'es',
+  appearance = 'neutro',
   isSpeaking = false,
   isWaving = false,
-  emotion = 'happy',
   size = 110,
 }) {
-  const avatarSrc =
-    appearance === 'masculino'
-      ? '/avatar-guardian-masculino.jpg'
-      : appearance === 'neutro'
-      ? '/avatar-guardian-neutro.jpg'
-      : '/avatar-guardian-femenino.jpg'
-
-  const label =
-    appearance === 'masculino'
-      ? 'Guardián del Nanay (Masculino)'
-      : appearance === 'neutro'
-      ? 'Guardián del Nanay (Unisex / Neutro)'
-      : 'Guardiana del Nanay (Femenino)'
+  const src = getAvatarImagePath(lang, appearance)
 
   return (
     <div
-      className={`guardian-avatar-wrap guardian-photo-frame ${isSpeaking ? 'is-speaking' : ''} ${isWaving ? 'is-waving' : ''} emotion-${emotion}`}
+      className={`guardian-photo-avatar-frame ${isSpeaking ? 'is-speaking' : ''} ${isWaving ? 'is-waving' : ''}`}
       style={{ width: size, height: size }}
     >
       <img
-        src={avatarSrc}
-        alt={label}
-        className="guardian-photo-img"
-        draggable={false}
+        src={src}
+        alt={`Guardián del Río Nanay (${lang} - ${appearance})`}
+        className="guardian-photo-avatar-img"
+        loading="lazy"
       />
-      {isSpeaking && <span className="guardian-voice-ring" aria-hidden="true" />}
+      {isSpeaking && <span className="guardian-speaking-ring" aria-hidden="true" />}
     </div>
   )
 }

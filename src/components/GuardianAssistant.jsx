@@ -249,7 +249,7 @@ export function GuardianAssistant({ lang, onChangeLang, t }) {
 <form className="guardian-welcome-modal"onSubmit={handleStartExperience}>
 <div className="guardian-welcome-top">
 <div className="guardian-welcome-avatar-preview">
-<GuardianAvatar appearance={appearance} isWaving={true} emotion="happy"size={108} />
+<GuardianAvatar lang={lang} appearance={appearance} isWaving={true} emotion="happy"size={108} />
 </div>
 <div>
 <span className="guardian-welcome-badge">🌿 {g.welcomeModalBadge}</span>
@@ -363,7 +363,7 @@ export function GuardianAssistant({ lang, onChangeLang, t }) {
  onClick={() =>setIsOpen(true)}
  title={g.widgetTitle}
  >
-<GuardianAvatar appearance={appearance} isSpeaking={isSpeaking} isWaving={false} size={52} />
+<GuardianAvatar lang={lang} appearance={appearance} isSpeaking={isSpeaking} isWaving={false} size={52} />
 <div className="launcher-text">
 <strong>{g.widgetTitle}</strong>
 <small>{visitorName ? `Hola, ${visitorName}` : langMeta.name}</small>
@@ -439,6 +439,7 @@ export function GuardianAssistant({ lang, onChangeLang, t }) {
 <div className="guardian-stage-row">
 <div className="guardian-avatar-stage">
 <GuardianAvatar
+ lang={lang}
  appearance={appearance}
  isSpeaking={isSpeaking}
  isWaving={isWaving}
