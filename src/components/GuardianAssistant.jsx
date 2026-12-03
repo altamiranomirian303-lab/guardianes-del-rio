@@ -252,7 +252,7 @@ export function GuardianAssistant({ lang, onChangeLang, t }) {
 <GuardianAvatar appearance={appearance} isWaving={true} emotion="happy"size={108} />
 </div>
 <div>
-<span className="guardian-welcome-badge">{g.welcomeModalBadge}</span>
+<span className="guardian-welcome-badge">🌿 {g.welcomeModalBadge}</span>
 <h2 className="guardian-welcome-title">{g.welcomeModalTitle}</h2>
 <p className="guardian-welcome-desc">{g.welcomeModalDesc}</p>
 </div>
@@ -321,7 +321,7 @@ export function GuardianAssistant({ lang, onChangeLang, t }) {
  onClick={() =>onChangeLang(l.code)}
  title={`${l.name} (${l.region})`}
  >
-<span></span>
+<span>🌿</span>
 <span>{l.name}</span>
 </button>
  ))}
@@ -387,7 +387,7 @@ export function GuardianAssistant({ lang, onChangeLang, t }) {
  onClick={() =>setShowWelcome(true)}
  title={g.settings}
  >
- 
+ ⚙️
 </button>
 <button
  type="button"

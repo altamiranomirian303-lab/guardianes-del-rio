@@ -63,7 +63,7 @@ export function ArticleDetailView({
               {article.category}
             </span>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--c-amber-gold)' }}>
-              Lectura de {article.readTime} min
+              ⏱ Lectura de {article.readTime} min
             </span>
           </div>
 
@@ -92,7 +92,7 @@ export function ArticleDetailView({
         {/* Recuadro de coordenadas y zona afectada */}
         <div className="article-coordinates-card">
           <div className="coord-info-block">
-            <div className="coord-icon-box"><NatureIcon type="leaf" size={22} /></div>
+            <div className="coord-icon-box">📍</div>
             <div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--c-amber-alert)', fontWeight: 700, textTransform: 'uppercase' }}>
                 ZONA DE IMPACTO GEORREFERENCIADA

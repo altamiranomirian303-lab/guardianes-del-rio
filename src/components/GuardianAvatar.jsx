@@ -25,7 +25,18 @@ export function GuardianAvatar({
   return (
     <div
       className={`guardian-avatar-wrap ${isSpeaking ? 'is-speaking' : ''} ${isWaving ? 'is-waving' : ''}`}
-      style={{ width: size, height: size }}
+      style={{
+        width: size,
+        height: size,
+        borderRadius: '50%',
+        border: isSpeaking ? '2.5px solid #4ADE80' : '2px solid rgba(74, 222, 128, 0.45)',
+        boxShadow: isSpeaking
+          ? '0 0 22px rgba(74, 222, 128, 0.65), inset 0 0 12px rgba(74, 222, 128, 0.25)'
+          : '0 6px 18px rgba(0, 0, 0, 0.35)',
+        overflow: 'hidden',
+        background: 'radial-gradient(circle at 50% 35%, #14532D 0%, #051A10 100%)',
+        transition: 'box-shadow 0.25s ease, border-color 0.25s ease',
+      }}
     >
       <svg viewBox="0 0 120 128" width="100%" height="100%" aria-hidden="true">
         <defs>

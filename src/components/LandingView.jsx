@@ -671,7 +671,7 @@ export function LandingView({
                   onClick={() => handleCategoryButtonClick(pill.id)}
                   title={`Ver: ${pill.label}`}
                 >
-                  <span className="nav-pill-icon"><NatureIcon type={pill.iconType} size={18} /></span>
+                  <span className="nav-pill-icon">{{'leaf':'🏠','jaguar':'⚠️','water':'🔍','macaw':'📋','tree':'🌱','flower':'🌲','dolphin':'👥'}[pill.iconType] || '🍃'}</span>
                   <span className="nav-pill-label">{pill.label}</span>
                 </button>
               )
@@ -691,7 +691,7 @@ export function LandingView({
  {/* Columna Izquierda: Información, Botón de Acción e Indicadores */}
 <div className="territorio-left-col">
 <div className="territorio-pill">
-<span className="pill-pin-ico"><NatureIcon type="leaf" size={16} /></span>
+<span className="pill-pin-ico">📍</span>
 <span>{t.mapa.pill}</span>
 </div>
 
@@ -711,7 +711,7 @@ export function LandingView({
  className="btn-ver-mapa-interactivo"
  onClick={() =>setShowMapModal(true)}
  >
-<span className="btn-book-ico"><NatureIcon type="water" size={18} /></span>
+<span className="btn-book-ico">📖</span>
 <span>{t.mapa.cta}</span>
 <span className="btn-arrow-ico">→</span>
 </button>
@@ -719,17 +719,17 @@ export function LandingView({
 
 <div className="territorio-features-row">
 <div className="feature-pill-item">
-<span className="feat-ico"></span>
+<span className="feat-ico">💧</span>
 <span>{t.mapa.feat1}</span>
 </div>
 <span className="feat-separator">|</span>
 <div className="feature-pill-item">
-<span className="feat-ico"></span>
+<span className="feat-ico">🍃</span>
 <span>{t.mapa.feat2}</span>
 </div>
 <span className="feat-separator">|</span>
 <div className="feature-pill-item">
-<span className="feat-ico"></span>
+<span className="feat-ico">🌐</span>
 <span>{t.mapa.feat3}</span>
 </div>
 </div>
@@ -1085,7 +1085,7 @@ export function LandingView({
 <h2 className="evidencia-title-main">
  {t.evidencia.title1}{''}
 <span className="text-forest-green">{t.evidencia.title2}</span>{''}
-<span className="title-leaf-icon"></span>
+<span className="title-leaf-icon">🍃</span>
 </h2>
 <p className="evidencia-subtitle-lead">
  {t.evidencia.subtitle}
@@ -1098,8 +1098,8 @@ export function LandingView({
 <div className="evidencia-card-top-row">
 <div className="evidencia-stat-huge">79%</div>
 <div className="evidencia-icon-badge badge-rojo">
-<span className="badge-ico"><NatureIcon type="jaguar" size={26} /></span>
-<span className="badge-warn-sub"></span>
+<span className="badge-ico">🧪</span>
+<span className="badge-warn-sub">⚠️</span>
 </div>
 <div className="evidencia-thumb-box">
 <img
@@ -1124,8 +1124,8 @@ export function LandingView({
 <div className="evidencia-card-top-row">
 <div className="evidencia-stat-huge">100%</div>
 <div className="evidencia-icon-badge badge-verde">
-<span className="badge-ico"><NatureIcon type="dolphin" size={26} /></span>
-<span className="badge-leaf-sub"></span>
+<span className="badge-ico">👥</span>
+<span className="badge-leaf-sub">🍃</span>
 </div>
 <div className="evidencia-thumb-box">
 <img
@@ -1156,7 +1156,7 @@ export function LandingView({
 <div className="referentes-ref-header">
 <span className="referentes-badge-pill">{t.referentes.pill}</span>
 <h2 className="referentes-title-main">
- {t.referentes.title1}{' '}<span className="text-lime-green">{t.referentes.title2}</span> <NatureIcon type="macaw" size={26} />{''}
+ {t.referentes.title1}{' '}<span className="text-lime-green">{t.referentes.title2}</span> 🍃{''}
 <span className="leaf-decor"></span>
 </h2>
 <p className="referentes-subtitle-lead">
