@@ -6,6 +6,7 @@ import {
 } from'../data.js'
 
 import nanayLogoImg from'../assets/logo-rio-nanay.png'
+import { NatureIcon } from'./NatureIcons.jsx'
 
 // Componente del Logotipo de Concientización del Río Nanay (imagen sin fondo)
 export function NanayConcientizacionLogo({ size = 48, className =''}) {
@@ -485,7 +486,7 @@ export function LandingView({
  {/* Columna Izquierda: Titular en blanco con QUÍMICA en celeste, subtítulo, botón único y 3 métricas */}
 <div className="hero-left-column">
 <h1 className="hero-main-title">
- {t.hero.titlePrefix}<span className="word-cyan">{t.hero.titleChem}</span>
+ {t.hero.titlePrefix}{' '}<span className="word-cyan">{t.hero.titleChem}</span>
 <br />{t.hero.titleRiver}
 <br />{t.hero.titleRest}
 </h1>
@@ -651,31 +652,31 @@ export function LandingView({
 </div>
 
  {/* Barra de navegación flotante con botones píldora */}
-<div className="expedientes-nav-pills-bar"role="tablist">
- {[
- { id:'Todos', label: t.expedientes.pills.Todos, icon:''},
- { id:'Informe', label: t.expedientes.pills.Informe, icon:''},
- { id:'Investigación', label: t.expedientes.pills['Investigación'], icon:''},
- { id:'Noticia', label: t.expedientes.pills.Noticia, icon:''},
- { id:'Proyectos', label: t.expedientes.pills.Proyectos, icon:''},
- { id:'Medio Ambiente', label: t.expedientes.pills['Medio Ambiente'], icon:''},
- { id:'Comunidad', label: t.expedientes.pills.Comunidad, icon:''},
- ].map((pill) =>{
- const isActive = selectedCategory === pill.id
- return (
-<button
- key={pill.id}
- type="button"
- className={`nav-pill-v2 ${isActive ?'nav-pill-active':''}`}
- onClick={() =>handleCategoryButtonClick(pill.id)}
- title={`Ver: ${pill.label}`}
- >
-<span className="nav-pill-icon">{pill.icon}</span>
-<span className="nav-pill-label">{pill.label}</span>
-</button>
- )
- })}
-</div>
+<div className="expedientes-nav-pills-bar" role="tablist">
+            {[
+              { id: 'Todos', label: t.expedientes.pills.Todos, iconType: 'leaf' },
+              { id: 'Informe', label: t.expedientes.pills.Informe, iconType: 'jaguar' },
+              { id: 'Investigación', label: t.expedientes.pills['Investigación'], iconType: 'water' },
+              { id: 'Noticia', label: t.expedientes.pills.Noticia, iconType: 'macaw' },
+              { id: 'Proyectos', label: t.expedientes.pills.Proyectos, iconType: 'tree' },
+              { id: 'Medio Ambiente', label: t.expedientes.pills['Medio Ambiente'], iconType: 'flower' },
+              { id: 'Comunidad', label: t.expedientes.pills.Comunidad, iconType: 'dolphin' },
+            ].map((pill) => {
+              const isActive = selectedCategory === pill.id
+              return (
+                <button
+                  key={pill.id}
+                  type="button"
+                  className={`nav-pill-v2 ${isActive ? 'nav-pill-active' : ''}`}
+                  onClick={() => handleCategoryButtonClick(pill.id)}
+                  title={`Ver: ${pill.label}`}
+                >
+                  <span className="nav-pill-icon"><NatureIcon type={pill.iconType} size={18} /></span>
+                  <span className="nav-pill-label">{pill.label}</span>
+                </button>
+              )
+            })}
+          </div>
 </div>
  {/* Haz de luz de horizonte entre Secciones */}
 <div className="horizon-light-beam"/>
@@ -690,7 +691,7 @@ export function LandingView({
  {/* Columna Izquierda: Información, Botón de Acción e Indicadores */}
 <div className="territorio-left-col">
 <div className="territorio-pill">
-<span className="pill-pin-ico"></span>
+<span className="pill-pin-ico"><NatureIcon type="leaf" size={16} /></span>
 <span>{t.mapa.pill}</span>
 </div>
 
@@ -710,7 +711,7 @@ export function LandingView({
  className="btn-ver-mapa-interactivo"
  onClick={() =>setShowMapModal(true)}
  >
-<span className="btn-book-ico"></span>
+<span className="btn-book-ico"><NatureIcon type="water" size={18} /></span>
 <span>{t.mapa.cta}</span>
 <span className="btn-arrow-ico">→</span>
 </button>
@@ -1097,7 +1098,7 @@ export function LandingView({
 <div className="evidencia-card-top-row">
 <div className="evidencia-stat-huge">79%</div>
 <div className="evidencia-icon-badge badge-rojo">
-<span className="badge-ico"></span>
+<span className="badge-ico"><NatureIcon type="jaguar" size={26} /></span>
 <span className="badge-warn-sub"></span>
 </div>
 <div className="evidencia-thumb-box">
@@ -1123,7 +1124,7 @@ export function LandingView({
 <div className="evidencia-card-top-row">
 <div className="evidencia-stat-huge">100%</div>
 <div className="evidencia-icon-badge badge-verde">
-<span className="badge-ico"></span>
+<span className="badge-ico"><NatureIcon type="dolphin" size={26} /></span>
 <span className="badge-leaf-sub"></span>
 </div>
 <div className="evidencia-thumb-box">
@@ -1155,7 +1156,7 @@ export function LandingView({
 <div className="referentes-ref-header">
 <span className="referentes-badge-pill">{t.referentes.pill}</span>
 <h2 className="referentes-title-main">
- {t.referentes.title1}<span className="text-lime-green">{t.referentes.title2}</span>{''}
+ {t.referentes.title1}{' '}<span className="text-lime-green">{t.referentes.title2}</span> <NatureIcon type="macaw" size={26} />{''}
 <span className="leaf-decor"></span>
 </h2>
 <p className="referentes-subtitle-lead">

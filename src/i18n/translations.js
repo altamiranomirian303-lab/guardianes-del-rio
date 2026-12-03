@@ -194,7 +194,7 @@ const es = {
  col1:'Secciones',
  col2:'Puntos de Monitoreo',
  col3:'Concientización',
- rights:'© 2026 CONTAMINACIÓN QUÍMICA DEL RÍO NANAY // OBSERVATORIO TERRITORIAL.',
+ rights:'© 2026 CONTAMINACIÓN QUÍMICA DEL RÍO NANAY // DERECHOS RESERVADOS: MIRIAN Y ALLISON.',
  motto:'POR UN RÍO LIBRE DE MERCURIO Y MINERÍA ILEGAL',
  },
  login: {
@@ -442,7 +442,7 @@ const en = {
  col1:'Sections',
  col2:'Monitoring Points',
  col3:'Awareness',
- rights:'© 2026 NANAY RIVER CHEMICAL POLLUTION // TERRITORIAL OBSERVATORY.',
+ rights:'© 2026 CONTAMINACIÓN QUÍMICA DEL RÍO NANAY // DERECHOS RESERVADOS: MIRIAN Y ALLISON.',
  motto:'FOR A RIVER FREE OF MERCURY AND ILLEGAL MINING',
  },
  login: {

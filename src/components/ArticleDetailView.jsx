@@ -35,10 +35,24 @@ export function ArticleDetailView({
     .filter((a) => String(a.id) !== String(article.id) && a.status === 'Publicado')
     .slice(0, 3)
 
+  const heroBgByArticleId = {
+    '1': '/fondo-investigaciones-clean.jpg',
+    '2': '/thumb-draga-sunset.jpg',
+    '3': '/hero-fondo-nanay.jpg',
+  }
+  const headerBgImage = heroBgByArticleId[String(article.id)] || article.image || '/hero-fondo-nanay.jpg'
+
   return (
     <article className="article-detail-page">
       {/* Cabecera Editorial y Retorno */}
-      <div className="article-header-hero">
+      <div
+        className="article-header-hero"
+        style={{
+          backgroundImage: `linear-gradient(180deg, rgba(6, 26, 18, 0.36) 0%, rgba(4, 18, 12, 0.56) 100%), url(${headerBgImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
         <div className="container">
           <button type="button" className="btn-back-flow" onClick={onBack}>
             <span>← Volver a todos los informes</span>
